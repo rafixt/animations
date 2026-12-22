@@ -17,6 +17,7 @@ import math
 import random
 import shutil
 import sys
+import termios
 import time
 
 FPS = 20
@@ -63,13 +64,22 @@ def main():
     drift = [(rng.uniform(-1.3, 1.3), rng.uniform(-1.3, 1.3))
              for _ in points]
     word_spots = []
-    for i in range(26):
+    for i in range(16):
         lat = rng.uniform(-55, 65)
         lon = rng.uniform(-180, 180)
         word_spots.append((lon, lat, WORDS[i % len(WORDS)]))
 
     out = sys.stdout.buffer
     is_tty = sys.stdout.isatty()
+    saved_tty = None
+    if is_tty:
+        try:
+            saved_tty = termios.tcgetattr(sys.stdin.fileno())
+            attrs = termios.tcgetattr(sys.stdin.fileno())
+            attrs[3] &= ~termios.ECHO
+            termios.tcsetattr(sys.stdin.fileno(), termios.TCSANOW, attrs)
+        except Exception:
+            saved_tty = None
     frame_no = 0
     try:
         if is_tty:
@@ -81,8 +91,8 @@ def main():
             form = 1 - (1 - form) ** 3
             grid = [[" "] * cols for _ in range(rows)]
             colours = [[None] * cols for _ in range(rows)]
-            cx, cy = cols / 2, rows / 2 + 1
-            scale = min(cols * 0.42, rows * 0.92)
+            cx, cy = cols / 2, rows * 0.46
+            scale = min(cols * 0.48, rows * 1.05)
             rot = t * 0.25
 
             def put(x, y, ch, colour):
@@ -113,6 +123,7 @@ def main():
 
             # Words riding on the front of the globe.
             if form > 0.7:
+                placed = []
                 for lon, lat, word in word_spots:
                     la = math.radians(lat)
                     lo = math.radians(lon) + rot
@@ -122,6 +133,10 @@ def main():
                         continue
                     x = int(cx + x3 * scale - len(word) / 2)
                     y = int(cy - math.sin(la) * scale * 0.52)
+                    if any(abs(y - py) < 2 and x < px + pw and px < x + len(word)
+                           for px, py, pw in placed):
+                        continue
+                    placed.append((x, y, len(word)))
                     if 0 <= y < rows:
                         for i, ch in enumerate(word):
                             if 0 <= x + i < cols:
@@ -167,6 +182,8 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        if saved_tty is not None:
+            termios.tcsetattr(sys.stdin.fileno(), termios.TCSANOW, saved_tty)
         if is_tty:
             out.write(b"\033[?25h\033[?1049l")
             out.flush()

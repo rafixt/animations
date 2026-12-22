@@ -15,6 +15,7 @@ import math
 import random
 import shutil
 import sys
+import termios
 import time
 
 FPS = 24
@@ -35,9 +36,25 @@ def main():
     rng = random.Random(4)
     stars = [(rng.random(), rng.random(), rng.random()) for _ in range(60)]
     trail = []
+    # Wing points are fixed once, so the wings do not flicker.
+    wing_points = []
+    for _ in range(650):
+        ang = rng.random() * math.tau
+        rad = math.sqrt(rng.random())
+        wing_points.append((abs(math.cos(ang)) * rad,
+                            math.sin(ang) * rad, rad))
 
     out = sys.stdout.buffer
     is_tty = sys.stdout.isatty()
+    saved_tty = None
+    if is_tty:
+        try:
+            saved_tty = termios.tcgetattr(sys.stdin.fileno())
+            attrs = termios.tcgetattr(sys.stdin.fileno())
+            attrs[3] &= ~termios.ECHO
+            termios.tcsetattr(sys.stdin.fileno(), termios.TCSANOW, attrs)
+        except Exception:
+            saved_tty = None
     frame_no = 0
     try:
         if is_tty:
@@ -59,11 +76,13 @@ def main():
                     put(sx * cols, sy * rows, ".", (80, 90, 150))
 
             # Flight path: a lazy figure across the screen.
-            bx = cols * (0.5 + 0.36 * math.sin(t * 0.45))
-            by = rows * (0.45 + 0.22 * math.sin(t * 0.9 + 1.2))
-            flap = abs(math.sin(t * 9))            # 0 closed, 1 open
-            wing_w = min(cols * 0.20, 16) * (0.35 + 0.65 * flap)
-            wing_h = rows * 0.30
+            wing_w_full = min(cols * 0.30, 17)
+            margin = wing_w_full + 3
+            bx = cols / 2 + math.sin(t * 0.45) * max(0, cols / 2 - margin)
+            by = rows * (0.42 + 0.16 * math.sin(t * 0.9 + 1.2))
+            flap = abs(math.sin(t * 7))            # 0 closed, 1 open
+            wing_w = wing_w_full * (0.30 + 0.70 * flap)
+            wing_h = min(rows * 0.34, wing_w_full * 1.15)
 
             trail.append((bx, by, t))
             trail = [p for p in trail if t - p[2] < 2.2]
@@ -74,33 +93,20 @@ def main():
                         "✦" if age < 0.8 else "·",
                         BLUES[min(3, int(age * 2))])
 
-            # Wings: two ellipse pairs, upper bigger than lower.
+            # Wings: upper pair bigger, lower pair smaller.
             for side in (-1, 1):
-                for i in range(420):
-                    u = rng.random()
-                    v = rng.random()
-                    ang = u * math.tau
-                    rad = math.sqrt(v)
-                    wx = math.cos(ang) * rad * wing_w
-                    wy = math.sin(ang) * rad * wing_h * 0.55
-                    if side * wx < 0:
-                        wx = -wx
-                    # Sweep the wing up and out.
-                    x = bx + side * (1.5 + abs(wx)) + wx * 0.25
-                    y = by - abs(wx) * 0.22 + wy
-                    shade = min(3, int(rad * 4))
-                    put(x, y, "●" if rad > 0.75 else "·", BLUES[shade])
-                for i in range(220):
-                    u = rng.random()
-                    v = rng.random()
-                    ang = u * math.tau
-                    rad = math.sqrt(v)
-                    wx = abs(math.cos(ang)) * rad * wing_w * 0.7
-                    wy = abs(math.sin(ang)) * rad * wing_h * 0.4
-                    put(bx + side * (1.5 + wx), by + 1 + wy, "·", BLUES[1])
+                for ux, uy, rad in wing_points:
+                    x = bx + side * (1.5 + ux * wing_w)
+                    y = by - ux * wing_h * 0.38 + uy * wing_h * 0.42
+                    shade = 3 if rad > 0.85 else min(2, int(rad * 3))
+                    put(x, y, "●" if rad > 0.7 else "·", BLUES[shade])
+                for ux, uy, rad in wing_points[::2]:
+                    x = bx + side * (1.5 + ux * wing_w * 0.72)
+                    y = by + 1.5 + abs(uy) * wing_h * 0.38 + ux * wing_h * 0.18
+                    put(x, y, "·", BLUES[1])
 
             # Body, head and antennae.
-            for i in range(-3, 5):
+            for i in range(-2, 4):
                 put(bx, by + i * 0.8, "█", (30, 40, 120))
             put(bx, by - 3.4, "●", (30, 40, 120))
             for side in (-1, 1):
@@ -139,6 +145,8 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        if saved_tty is not None:
+            termios.tcsetattr(sys.stdin.fileno(), termios.TCSANOW, saved_tty)
         if is_tty:
             out.write(b"\033[?25h\033[?1049l")
             out.flush()

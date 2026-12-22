@@ -17,6 +17,7 @@ import math
 import random
 import shutil
 import sys
+import termios
 import time
 
 FPS = 24
@@ -36,7 +37,7 @@ def main():
     args = ap.parse_args()
 
     messages = ["Happy birthday", "I love you", "You mean so much to me",
-                "Forever 💖", "Make a wish", "Stay happy always"]
+                "Forever", "Make a wish", "Stay happy always"]
     if args.name:
         messages[0] = f"Happy birthday {args.name}"
 
@@ -46,18 +47,27 @@ def main():
 
     # Floating items in a tunnel the camera flies through.
     items = []
-    for i in range(90):
+    for i in range(130):
         items.append({
-            "x": rng.uniform(-1.6, 1.6),
-            "y": rng.uniform(-1.0, 1.0),
+            "x": rng.uniform(-2.4, 2.4),
+            "y": rng.uniform(-1.5, 1.5),
             "z": rng.uniform(1, 30),
-            "kind": rng.choice(["heart", "star", "dot", "word"]),
+            "kind": rng.choice(["heart", "star", "dot"]),
             "word": rng.choice(messages),
             "colour": rng.choice(PINKS),
         })
 
     out = sys.stdout.buffer
     is_tty = sys.stdout.isatty()
+    saved_tty = None
+    if is_tty:
+        try:
+            saved_tty = termios.tcgetattr(sys.stdin.fileno())
+            attrs = termios.tcgetattr(sys.stdin.fileno())
+            attrs[3] &= ~termios.ECHO
+            termios.tcsetattr(sys.stdin.fileno(), termios.TCSANOW, attrs)
+        except Exception:
+            saved_tty = None
     frame_no = 0
     try:
         if is_tty:
@@ -84,27 +94,32 @@ def main():
 
             for z, x, y, item in drawn:
                 size = focal / z
-                colour = item["colour"]
-                if item["kind"] == "word":
-                    # Words grow as they approach; spaced letters when close.
-                    text = item["word"]
-                    if size > 26:
-                        text = " ".join(text)
-                    x0 = int(x - len(text) / 2)
-                    iy = int(round(y))
-                    if 0 <= iy < rows:
-                        for i, ch in enumerate(text):
-                            if 0 <= x0 + i < cols:
-                                grid[iy][x0 + i] = ch
-                                colours[iy][x0 + i] = colour
-                else:
-                    ch = {"heart": "♥", "star": "✦", "dot": "·"}[item["kind"]]
-                    if size > 30:
-                        ch = "💖" if item["kind"] == "heart" else "★"
-                    ix, iy = int(round(x)), int(round(y))
-                    if 0 <= ix < cols and 0 <= iy < rows:
-                        grid[iy][ix] = ch
-                        colours[iy][ix] = colour
+                ch = {"heart": "♥", "star": "✦", "dot": "·"}[item["kind"]]
+                if size > 30 and item["kind"] != "dot":
+                    ch = "★" if item["kind"] == "star" else "♥"
+                ix, iy = int(round(x)), int(round(y))
+                if 0 <= ix < cols and 0 <= iy < rows:
+                    grid[iy][ix] = ch
+                    colours[iy][ix] = item["colour"]
+
+            # One message at a time flies toward the camera, so the
+            # words never overlap each other.
+            msg_index = (int(t // 3.2) + 1) % len(messages)
+            msg = messages[msg_index]
+            prog = (t % 3.2) / 3.2
+            lanes = [0.30, 0.44, 0.36, 0.50, 0.32, 0.46]
+            msg_y = int(rows * lanes[msg_index % len(lanes)])
+            text = " ".join(msg) if prog > 0.55 else msg
+            if len(text) > cols - 2:
+                text = msg
+            bright = 0.35 + 0.65 * prog
+            colour = tuple(int(c * bright) for c in (255, 150, 205))
+            x0 = int(cx - len(text) / 2)
+            if 0 <= msg_y < rows:
+                for i, ch in enumerate(text):
+                    if 0 <= x0 + i < cols:
+                        grid[msg_y][x0 + i] = ch
+                        colours[msg_y][x0 + i] = colour
 
             # Big greeting that pulses in the middle.
             greeting = messages[0]
@@ -113,8 +128,8 @@ def main():
             x0 = int(cx - len(greeting) / 2)
             for i, ch in enumerate(greeting):
                 if 0 <= x0 + i < cols:
-                    grid[rows - 3][x0 + i] = ch
-                    colours[rows - 3][x0 + i] = colour
+                    grid[int(rows * 0.80)][x0 + i] = ch
+                    colours[int(rows * 0.80)][x0 + i] = colour
 
             lines = []
             for y in range(rows):
@@ -146,6 +161,8 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        if saved_tty is not None:
+            termios.tcsetattr(sys.stdin.fileno(), termios.TCSANOW, saved_tty)
         if is_tty:
             out.write(b"\033[?25h\033[?1049l")
             out.flush()
