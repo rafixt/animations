@@ -18,8 +18,8 @@ def main():
     args = ap.parse_args()
     rng = random.Random(42)
     particles = []
-    for _ in range(1800):
-        r = 1.25 + (rng.random() ** 1.6) * 2.6
+    for _ in range(2600):
+        r = 1.12 + (rng.random() ** 2.0) * 1.9
         particles.append([r, rng.uniform(0, math.tau), rng.uniform(0.7, 1.3)])
     stars = [(rng.random(), rng.random(), rng.uniform(0, math.tau)) for _ in range(90)]
     out = sys.stdout
@@ -45,8 +45,8 @@ def main():
             for r, ang, spd in particles:
                 a = ang + t * spd * 1.9 / (r ** 1.5)
                 x = cx + math.cos(a) * r * R
-                y = cy + math.sin(a) * r * R * 0.42
-                heat = max(0.0, 1.0 - (r - 1.25) / 2.6)
+                y = cy + math.sin(a) * r * R * 0.30
+                heat = max(0.0, 1.0 - (r - 1.12) / 1.9)
                 bright = 0.75 + 0.45 * math.sin(a)  # doppler side brighter
                 base = (255, int(120 + 110 * heat), int(40 + 160 * heat * heat))
                 c = tuple(min(255, int(v * bright)) for v in base)
@@ -55,12 +55,15 @@ def main():
             for yy in range(H):
                 for xx in range(W):
                     d = math.hypot((xx - cx) / 2, yy - cy)
-                    if d < R * 0.52:
+                    if d < R * 0.44:
                         grid[yy][xx] = " "; col[yy][xx] = None
-                    elif d < R * 0.60:
+                    elif d < R * 0.50:
                         put(xx, yy, "●", (255, 225, 170))
-                    elif d < R * 0.72 and yy < cy:
+                    elif d < R * 0.58 and yy < cy:
                         put(xx, yy, "·", (255, 170, 90))
+            for k in range(140):
+                a = k / 140 * math.tau
+                put(cx + math.cos(a) * R * 0.94, cy + math.sin(a) * R * 0.47, "●", (255, 232, 190))
             pad_x = max(0, (cols - W) // 2); pad_y = max(0, (rows - H) // 2)
             buf = ["\033[H" + "\n" * pad_y]
             for yi in range(H):
