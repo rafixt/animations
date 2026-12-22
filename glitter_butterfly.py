@@ -79,7 +79,7 @@ def main():
             wing_w_full = min(cols * 0.30, 17)
             margin = wing_w_full + 3
             bx = cols / 2 + math.sin(t * 0.45) * max(0, cols / 2 - margin)
-            by = rows * (0.42 + 0.16 * math.sin(t * 0.9 + 1.2))
+            by = rows * (0.50 + 0.14 * math.sin(t * 0.9 + 1.2))
             flap = abs(math.sin(t * 7))            # 0 closed, 1 open
             wing_w = wing_w_full * (0.30 + 0.70 * flap)
             wing_h = min(rows * 0.34, wing_w_full * 1.15)

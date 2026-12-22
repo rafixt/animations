@@ -21,8 +21,8 @@ import termios
 import time
 
 FPS = 20
-WORDS = ["I love you", "ভালোবাসি", "Te amo", "Je t'aime", "愛してる",
-         "사랑해", "أحبك", "Ich liebe dich", "Ti amo", "Eu te amo",
+WORDS = ["I love you", "Bhalobashi", "Te amo", "Je t'aime", "愛してる",
+         "사랑해", "Ahibbuk", "Ich liebe dich", "Ti amo", "Eu te amo",
          "Я люблю тебя", "我爱你", "Seni seviyorum", "Kocham cię"]
 
 # Rough continent blobs: (longitude centre, latitude centre, width, height)
@@ -91,7 +91,7 @@ def main():
             form = 1 - (1 - form) ** 3
             grid = [[" "] * cols for _ in range(rows)]
             colours = [[None] * cols for _ in range(rows)]
-            cx, cy = cols / 2, rows * 0.46
+            cx, cy = cols / 2, rows * 0.52
             scale = min(cols * 0.48, rows * 1.05)
             rot = t * 0.25
 

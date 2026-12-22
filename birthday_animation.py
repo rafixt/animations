@@ -107,7 +107,7 @@ def main():
             msg_index = (int(t // 3.2) + 1) % len(messages)
             msg = messages[msg_index]
             prog = (t % 3.2) / 3.2
-            lanes = [0.30, 0.44, 0.36, 0.50, 0.32, 0.46]
+            lanes = [0.40, 0.52, 0.44, 0.58, 0.42, 0.54]
             msg_y = int(rows * lanes[msg_index % len(lanes)])
             text = " ".join(msg) if prog > 0.55 else msg
             if len(text) > cols - 2:
@@ -128,8 +128,8 @@ def main():
             x0 = int(cx - len(greeting) / 2)
             for i, ch in enumerate(greeting):
                 if 0 <= x0 + i < cols:
-                    grid[int(rows * 0.80)][x0 + i] = ch
-                    colours[int(rows * 0.80)][x0 + i] = colour
+                    grid[int(rows * 0.72)][x0 + i] = ch
+                    colours[int(rows * 0.72)][x0 + i] = colour
 
             lines = []
             for y in range(rows):
