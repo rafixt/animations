@@ -11,10 +11,15 @@ nothing to install.
 | `i_love_you_globe.py` | A dotted globe forms out of drifting dots and "I love you" in many languages, then slowly rotates with sentence/language counters |
 | `birthday_animation.py` | A pink 3D fly-through of floating birthday messages, hearts and stars |
 
-## Install
+## Install (once)
 
-Nothing to install. You only need Python, which Termux already has
-(if not: `pkg install python`).
+```bash
+pkg update
+pkg upgrade -y
+pkg install git python
+git clone https://github.com/rafixt/termux-animations.git
+cd termux-animations
+```
 
 ## How to run
 
