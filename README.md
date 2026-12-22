@@ -1,0 +1,39 @@
+# Termux Animations ✨
+
+Fun terminal animations that run live inside Termux. Pure Python —
+nothing to install.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `glitter_butterfly.py` | A blue butterfly flies across the screen, wings flapping, leaving a glitter trail |
+| `i_love_you_globe.py` | A dotted globe forms out of drifting dots and "I love you" in many languages, then slowly rotates with sentence/language counters |
+| `birthday_animation.py` | A pink 3D fly-through of floating birthday messages, hearts and stars |
+
+## Install
+
+Nothing to install. You only need Python, which Termux already has
+(if not: `pkg install python`).
+
+## How to run
+
+```bash
+python glitter_butterfly.py
+python i_love_you_globe.py
+python birthday_animation.py
+python birthday_animation.py --name "Priya"
+```
+
+Stop with **Ctrl + C**. For the best look, shrink the Termux font
+(pinch to zoom out) and use a dark background.
+
+## Options
+
+```bash
+python glitter_butterfly.py --duration 15   # stop after 15 seconds
+python i_love_you_globe.py --duration 20
+python birthday_animation.py --name "Priya" --duration 20
+```
+
+Without `--duration`, every animation loops until you stop it.
