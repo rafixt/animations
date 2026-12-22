@@ -9,6 +9,7 @@ nothing to install.
 |---|---|
 | `glitter_butterfly.py` | A blue butterfly flies across the screen, wings flapping, leaving a glitter trail |
 | `i_love_you_globe.py` | A dotted globe forms out of drifting dots and "I love you" in many languages, then slowly rotates with sentence/language counters |
+| `ascii_eye.py` | A cinematic eye made of dots that looks around and blinks |
 | `black_hole.py` | A spinning black hole with a glowing accretion disk and photon ring |
 | `birthday_animation.py` | A pink 3D fly-through of floating birthday messages, hearts and stars |
 
@@ -27,6 +28,7 @@ cd termux-animations
 ```bash
 python glitter_butterfly.py
 python i_love_you_globe.py
+python ascii_eye.py
 python black_hole.py
 python birthday_animation.py
 python birthday_animation.py --name "Priya"
