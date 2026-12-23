@@ -13,10 +13,10 @@ def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--frames",type=int,default=0); a=ap.parse_args()
     rng=random.Random(3)
     stars=[]
-    for _ in range(2200):
-        r=rng.random()**0.7
+    for _ in range(3400):
+        r=rng.random()**1.4
         arm=rng.randrange(2)*3.1416
-        ang=arm+r*3.0+rng.gauss(0,0.10+0.35*r)
+        ang=arm+r*2.2+rng.gauss(0,0.35+0.5*r)
         stars.append((r,ang,rng.choice([(255,255,255),(200,225,255),(255,235,200),(255,200,225)])))
     bg=[(rng.random(),rng.random()) for _ in range(140)]
     planets=[(0.35,(90,200,255),"●"),(0.55,(255,170,90),"●"),(0.78,(190,140,255),"●")]
@@ -33,7 +33,7 @@ def main():
             for bx,by in bg:
                 put(bx*W,by*H,"·",(120,140,180))
             for r,ang,c in stars:
-                spin=t*(0.9-r*0.65); rr=r*R
+                spin=t*0.55; rr=r*R
                 x=cx+math.cos(ang+spin)*rr; y=cy+math.sin(ang+spin)*rr*0.5
                 tw=0.8+0.2*math.sin(t*3+ang*7)
                 put(x,y,"●",tuple(int(v*tw) for v in c))
