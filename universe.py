@@ -12,7 +12,11 @@ def draw_signature(out):
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--frames",type=int,default=0); a=ap.parse_args()
     rng=random.Random(3)
-    stars=[(rng.random()**0.6, rng.uniform(0,6.283), rng.choice([(255,255,255),(170,210,255),(255,220,170),(255,170,200)])) for _ in range(900)]
+    stars=[]
+    for _ in range(2600):
+        arm=rng.randrange(2)*3.1416
+        r=rng.random()**0.55
+        stars.append((r, arm+r*3.4+rng.gauss(0,0.16), rng.choice([(255,255,255),(190,220,255),(255,230,190),(255,190,215),(170,240,255)])))
     planets=[(0.35,(90,200,255),"●"),(0.55,(255,170,90),"●"),(0.78,(190,140,255),"●")]
     out=sys.stdout; frame=0
     try:
@@ -20,15 +24,15 @@ def main():
         while True:
             cols,rows=shutil.get_terminal_size((80,24)); W,H=max(30,cols-2),max(18,rows-2)
             grid=[[" "]*W for _ in range(H)]; col=[[None]*W for _ in range(H)]
-            t=frame/24; cx,cy=W/2,H/2; R=min(W/2,H)
+            t=frame/24; cx,cy=W/2,H/2; R=min(W/1.9,H*1.05)
             def put(x,y,ch,c):
                 xi,yi=int(round(x)),int(round(y))
                 if 0<=xi<W and 0<=yi<H: grid[yi][xi]=ch; col[yi][xi]=c
             for r,ang,c in stars:
                 spin=t*(0.9-r*0.65); rr=r*R
                 x=cx+math.cos(ang+spin+r*3.2)*rr*1.9; y=cy+math.sin(ang+spin+r*3.2)*rr*0.62
-                tw=0.65+0.35*math.sin(t*3+ang*7)
-                put(x,y,"●" if r<0.25 else "·",tuple(int(v*tw) for v in c))
+                tw=0.8+0.2*math.sin(t*3+ang*7)
+                put(x,y,"●",tuple(int(v*tw) for v in c))
             for rr,c,ch in planets:
                 ang=t*(1.1-rr)+rr*9
                 put(cx+math.cos(ang)*rr*R*1.9,cy+math.sin(ang)*rr*R*0.62,ch,c)
