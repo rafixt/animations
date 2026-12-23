@@ -12,6 +12,11 @@ nothing to install.
 | `ascii_eye.py` | A cinematic eye made of dots that looks around and blinks |
 | `infinity_heart.py` | A glowing heart drawn by travelling light with an infinity loop inside |
 | `lyrics.py` | Karaoke-style song lines typed on screen with floating notes |
+| `ice_flower.py` | A crystal blooms into an ice flower on a frozen lake |
+| `koi_pond.py` | Koi fish swim in a rainy pond with a firefly |
+| `flame_lily.py` | Two sparks weave a burning bouquet |
+| `higanbana.py` | Red spider lilies made of points, swaying |
+| `vagabond.py` | A lone swordsman under falling petals |
 | `black_hole.py` | A spinning black hole with a glowing accretion disk and photon ring |
 | `birthday_animation.py` | A pink 3D fly-through of floating birthday messages, hearts and stars |
 
@@ -33,6 +38,11 @@ python i_love_you_globe.py
 python ascii_eye.py
 python infinity_heart.py
 python lyrics.py
+python ice_flower.py
+python koi_pond.py
+python flame_lily.py
+python higanbana.py
+python vagabond.py
 python black_hole.py
 python birthday_animation.py
 python birthday_animation.py --name "Priya"
