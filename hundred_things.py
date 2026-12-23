@@ -43,17 +43,33 @@ def draw(put,W,H,t):
     for sx,sy in stars:
         tw=0.5+0.5*math.sin(t*2+sx*40)
         put(sx*W,sy*H,"·",(int(255*tw),int(225*tw),int(160*tw)))
-    idx=int(t//3.6)%len(LINES); ph=(t%3.6)/3.6
-    fade=min(1,ph*4,(1-ph)*4)
-    text=LINES[idx]; words=text.split()
-    lines=[]; cur=""
+    step=1.1
+    idx=int(t//step)%len(LINES); ph=(t%step)/step
+    # stacked lines above (previous ones, newest at bottom of stack)
+    stack_top=2; max_rows=max(4,H-14)
+    shown=[]
+    for k in range(idx):
+        shown.append((k,LINES[k]))
+    shown=shown[-max_rows:]
+    for j,(k,line) in enumerate(shown):
+        age=len(shown)-j
+        bright=max(90,235-age*14)
+        text=f"{k+1}. {line}"
+        if len(text)>W-4: text=text[:W-4]
+        for i,ch in enumerate(text):
+            put(2+i,stack_top+j*1,ch,(bright,int(bright*0.88),int(bright*0.62)))
+    # current line appears fast in the middle
+    text=LINES[idx]
+    fade=min(1,ph*6)
+    words=text.split(); lines=[]; cur=""
     for w in words:
         if len(cur)+len(w)+1>W-8: lines.append(cur); cur=w
         else: cur=(cur+" "+w).strip()
     lines.append(cur)
+    cy=H-9
     for j,line in enumerate(lines):
         for i,ch in enumerate(line):
-            put(int(W/2-len(line)/2)+i,H/2-len(lines)/2+j*2,ch,(int(255*fade),int(225*fade),int(170*fade)))
+            put(int(W/2-len(line)/2)+i,cy+j*2,ch,(int(255*fade),int(228*fade),int(175*fade)))
     num=f"{idx+1} / 100"
-    for i,ch in enumerate(num): put(int(W/2-len(num)/2)+i,H*0.78,ch,(200,180,140))
+    for i,ch in enumerate(num): put(int(W/2-len(num)/2)+i,H-3,ch,(210,190,150))
 if __name__=="__main__": run(draw)
