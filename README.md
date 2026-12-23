@@ -15,8 +15,6 @@ nothing to install.
 | `birthday_cake.py` | A glowing cake with nine flickering candles and confetti |
 | `hundred_things.py` | Kind statements appear one by one in gold light |
 | `suspended.py` | A glowing frame floats and reveals a heart |
-| `spider.py` | A spider swings on its thread under the moon |
-| `orbit_clock.py` | Planets orbit the sun to show the real time |
 | `black_hole.py` | A spinning black hole with a glowing accretion disk and photon ring |
 | `birthday_animation.py` | A pink 3D fly-through of floating birthday messages, hearts and stars |
 
@@ -41,8 +39,6 @@ python lyrics.py
 python birthday_cake.py
 python hundred_things.py
 python suspended.py
-python spider.py
-python orbit_clock.py
 python black_hole.py
 python birthday_animation.py
 python birthday_animation.py --name "Priya"
