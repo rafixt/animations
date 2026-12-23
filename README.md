@@ -17,6 +17,10 @@ nothing to install.
 | `suspended.py` | A glowing frame floats and reveals a heart |
 | `black_hole.py` | A spinning black hole with a glowing accretion disk and photon ring |
 | `birthday_animation.py` | A pink 3D fly-through of floating birthday messages, hearts and stars |
+| `astronaut.py` | A lone astronaut drifts toward a planet |
+| `ocean_drive.py` | Retro sunset drive with palms and neon road |
+| `kitten.py` | A kitten plays with a ball of yarn |
+| `newyear.py` | Snowy night, Christmas tree and fireworks |
 
 ## Install (once)
 
@@ -32,6 +36,10 @@ cd animations
 
 ```bash
 python glitter_butterfly.py
+python newyear.py
+python kitten.py
+python ocean_drive.py
+python astronaut.py
 python i_love_you_globe.py
 python ascii_eye.py
 python infinity_heart.py
