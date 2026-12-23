@@ -12,6 +12,12 @@ nothing to install.
 | `ascii_eye.py` | A cinematic eye made of dots that looks around and blinks |
 | `infinity_heart.py` | A glowing heart drawn by travelling light with an infinity loop inside |
 | `lyrics.py` | Karaoke-style song lines typed on screen with floating notes |
+| `birthday_cake.py` | A glowing cake with nine flickering candles and confetti |
+| `hundred_things.py` | Kind statements appear one by one in gold light |
+| `solar_system.py` | Eight planets orbit a glowing sun |
+| `suspended.py` | A glowing frame floats and reveals a heart |
+| `spider.py` | A spider swings on its thread under the moon |
+| `orbit_clock.py` | Planets orbit the sun to show the real time |
 | `black_hole.py` | A spinning black hole with a glowing accretion disk and photon ring |
 | `birthday_animation.py` | A pink 3D fly-through of floating birthday messages, hearts and stars |
 
@@ -33,6 +39,12 @@ python i_love_you_globe.py
 python ascii_eye.py
 python infinity_heart.py
 python lyrics.py
+python birthday_cake.py
+python hundred_things.py
+python solar_system.py
+python suspended.py
+python spider.py
+python orbit_clock.py
 python black_hole.py
 python birthday_animation.py
 python birthday_animation.py --name "Priya"
