@@ -10,7 +10,6 @@ nothing to install.
 | `glitter_butterfly.py` | A blue butterfly flies across the screen, wings flapping, leaving a glitter trail |
 | `i_love_you_globe.py` | A dotted globe forms out of drifting dots and "I love you" in many languages, then slowly rotates with sentence/language counters |
 | `ascii_eye.py` | A cinematic eye made of dots that looks around and blinks |
-| `universe.py` | A spinning galaxy of stars with orbiting planets |
 | `infinity_heart.py` | A glowing heart drawn by travelling light with an infinity loop inside |
 | `lyrics.py` | Karaoke-style song lines typed on screen with floating notes |
 | `black_hole.py` | A spinning black hole with a glowing accretion disk and photon ring |
@@ -32,7 +31,6 @@ cd termux-animations
 python glitter_butterfly.py
 python i_love_you_globe.py
 python ascii_eye.py
-python universe.py
 python infinity_heart.py
 python lyrics.py
 python black_hole.py
