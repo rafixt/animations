@@ -14,7 +14,6 @@ nothing to install.
 | `lyrics.py` | Karaoke-style song lines typed on screen with floating notes |
 | `birthday_cake.py` | A glowing cake with nine flickering candles and confetti |
 | `hundred_things.py` | Kind statements appear one by one in gold light |
-| `solar_system.py` | Eight planets orbit a glowing sun |
 | `suspended.py` | A glowing frame floats and reveals a heart |
 | `spider.py` | A spider swings on its thread under the moon |
 | `orbit_clock.py` | Planets orbit the sun to show the real time |
@@ -41,7 +40,6 @@ python infinity_heart.py
 python lyrics.py
 python birthday_cake.py
 python hundred_things.py
-python solar_system.py
 python suspended.py
 python spider.py
 python orbit_clock.py
