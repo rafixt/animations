@@ -48,15 +48,31 @@ def draw(put,W,H,t):
     sx,sy=W/2+swing,H*0.46+abs(math.sin(t*0.9))*3
     for j in range(int(sy)):
         u=j/max(1,sy); put(W/2+swing*u,j,"│",(200,210,230))
-    # legs
+    # web in top-left corner
+    for ring in range(1,6):
+        for i in range(40):
+            a=i/40*1.5708
+            put(math.cos(a)*ring*4,math.sin(a)*ring*2.2,"·",(130,145,175))
+    for k in range(6):
+        a=k/5*1.5708
+        for j in range(20):
+            put(math.cos(a)*j*1.1,math.sin(a)*j*0.62,"·",(130,145,175))
+    # legs: two segments each, thick dots
     for side in (-1,1):
         for leg in range(4):
-            for j in range(9):
-                u=j/8
-                x=sx+side*(2+u*9); y=sy-2+leg*1.6-math.sin(u*3.14)*3+u*3
-                put(x,y,"·",(220,225,240))
+            bend=math.sin(t*2.2+leg*1.3)*1.2
+            for j in range(13):
+                u=j/12
+                x=sx+side*(3+u*13)
+                y=sy-3+leg*2.0-math.sin(u*3.14)*(4.5-leg*0.6)+u*u*6+bend*u
+                put(x,y,"●",(235,238,250))
+    # abdomen + head
+    for dy in range(-4,5):
+        for dx in range(-7,8):
+            if (dx/7)**2+(dy/4)**2<1: put(sx+dx,sy+2+dy,"●",(58,52,82))
     for dy in range(-2,3):
         for dx in range(-4,5):
-            if (dx/4)**2+(dy/2)**2<1: put(sx+dx,sy+dy,"●",(45,42,60))
-    put(sx,sy-3,"●",(45,42,60)); put(sx-1,sy-3,"●",(255,80,80)); put(sx+1,sy-3,"●",(255,80,80))
+            if (dx/4)**2+(dy/2)**2<1: put(sx+dx,sy-3+dy,"●",(40,36,58))
+    put(sx-2,sy-4,"●",(255,70,70)); put(sx+2,sy-4,"●",(255,70,70))
+    put(sx,sy+1,"●",(255,90,90))
 if __name__=="__main__": run(draw)

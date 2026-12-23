@@ -43,18 +43,23 @@ def draw(put,W,H,t):
     now=datetime.datetime.now()
     cx,cy=W/2,H/2; R=min(W/2-2,H)
     for sx,sy in stars: put(sx*W,sy*H,"·",(150,170,210))
-    hands=[(0.42,now.hour%12/12,(255,170,90)),(0.66,(now.minute+now.second/60)/60,(120,220,255)),
+    hands=[(0.40,now.hour%12/12,(255,170,90)),(0.66,(now.minute+now.second/60)/60,(120,220,255)),
            (0.88,(now.second+now.microsecond/1e6)/60,(255,120,170))]
     for rr,frac,col in hands:
         for i in range(100):
             a=i/100*6.283
-            put(cx+math.cos(a)*rr*R,cy+math.sin(a)*rr*R*0.5,"·",(70,90,130))
+            put(cx+math.cos(a)*rr*R,cy+math.sin(a)*rr*R*0.5,"·",(95,120,165))
         a=frac*6.283-1.5708
         x,y=cx+math.cos(a)*rr*R,cy+math.sin(a)*rr*R*0.5
-        put(x,y,"●",col); put(x-1,y,"●",col); put(x+1,y,"●",col)
+        for dy in range(-1,2):
+            for dx in range(-2,3):
+                if (dx/2)**2+dy*dy<1.4: put(x+dx,y+dy,"●",col)
     for dy in range(-2,3):
         for dx in range(-4,5):
             if (dx/4)**2+(dy/2)**2<1: put(cx+dx,cy+dy,"●",(255,225,130))
+    for label,fx,fy in [("12",0,-1),("3",1,0),("6",0,1),("9",-1,0)]:
+        for i,ch in enumerate(label):
+            put(int(cx+fx*R*0.98-len(label)/2)+i,cy+fy*R*0.52,ch,(200,212,235))
     txt=now.strftime("%H:%M:%S")
     for i,ch in enumerate(txt): put(int(cx-len(txt)/2)+i,H*0.90,ch,(230,235,245))
 if __name__=="__main__": run(draw)
